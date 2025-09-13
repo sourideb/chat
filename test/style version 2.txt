@@ -1,0 +1,256 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Poppins", sans-serif;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f0f2f5;
+    height: 100vh;
+    color: #333;
+}
+
+.title {
+    margin: 24px 0 16px;
+    font-size: 32px;
+    color: #4a76f5;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.main {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    background-color: #fff;
+    width: 400px;
+    transition: all 0.3s ease;
+}
+
+.name {
+    display: flex;
+    align-items: center;
+    font-size: 24px;
+    font-weight: 600;
+    padding: 16px;
+    color: #555;
+    background: linear-gradient(to right, #4a76f5, #6a92ff);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.name > span {
+    color: #fff;
+    margin-right: 8px;
+}
+
+.name-input {
+    font-size: 20px;
+    font-weight: 600;
+    color: #fff;
+    flex-grow: 1;
+    border: none;
+    margin: 0 12px;
+    outline: none;
+    background-color: transparent;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+    transition: border-color 0.3s ease;
+    padding-bottom: 4px;
+}
+
+.name-input:focus {
+    border-bottom: 2px solid #fff;
+}
+
+.name-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.message-container {
+    display: flex;
+    flex-direction: column;
+    background-color: #f8f9fa;
+    width: 400px;
+    height: 400px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    padding: 16px;
+    gap: 12px;
+    background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23e0e0e0' fill-opacity='0.25' fill-rule='evenodd'/%3E%3C/svg%3E");
+}
+
+/* Custom scrollbar */
+.message-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.message-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+}
+
+.message-container::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 10px;
+}
+
+.message-container::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.message-left, .message-right {
+    list-style: none;
+    padding: 12px 16px;
+    max-width: 270px;
+    font-size: 16px;
+    word-wrap: break-word;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.message-left {
+    border-radius: 18px 18px 18px 4px;
+    align-self: flex-start;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-left: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.message-right {
+    border-radius: 18px 18px 4px 18px;
+    align-self: flex-end;
+    background: linear-gradient(135deg, #4a76f5, #6a92ff);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    color: #fff;
+}
+
+.message-left > p > span, .message-right > p > span {
+    display: block;
+    font-style: italic;
+    font-size: 11px;
+    margin-top: 6px;
+    opacity: 0.7;
+}
+
+.message-left::before {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    left: -6px;
+    width: 12px;
+    height: 12px;
+    background-color: #fff;
+    border-radius: 0 0 12px 0;
+    transform: rotate(45deg);
+    z-index: -1;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.05);
+}
+
+.message-right::before {
+    content: "";
+    position: absolute;
+    bottom: -2px;
+    right: -6px;
+    width: 12px;
+    height: 12px;
+    background: linear-gradient(135deg, #6a92ff, #4a76f5);
+    border-radius: 12px 0 0 0;
+    transform: rotate(45deg);
+    z-index: -1;
+    box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.1);
+}
+
+.message-feedback {
+    list-style: none;
+}
+
+.feedback {
+    font-style: italic;
+    font-size: 13px;
+    padding: 0 16px 8px 16px;
+    color: #666;
+    text-align: center;
+    animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}
+
+.message-form {
+    display: flex;
+    justify-content: space-between;
+    width: 400px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.message-input {
+    flex-grow: 1;
+    height: 56px;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    padding: 0 16px;
+    background-color: #fff;
+    font-family: "Poppins", sans-serif;
+}
+
+.message-input::placeholder {
+    color: #aaa;
+}
+
+.send-button {
+    height: 56px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    padding: 0 20px;
+    outline: none;
+    background-color: #fff;
+    color: #4a76f5;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.send-button:hover {
+    background-color: #f0f2f5;
+}
+
+.send-button span i {
+    font-size: 14px;
+}
+
+.v-divider {
+    height: 56px;
+    width: 1px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.clients-total {
+    margin: 20px 0;
+    color: #666;
+    font-size: 14px;
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+}
